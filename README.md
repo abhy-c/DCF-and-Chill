@@ -1,5 +1,7 @@
 # Finance Research Agent — 3-Statement Model + DCF (MVP scaffold)
 
+[Built by Abhyudai Chauhan](https://abhy-c.github.io/)
+
 [Portfolio case study](https://abhy-c.github.io/projects/finance-research-agent)
 
 This repository implements the first steps of the PRD and Execution Plan:
@@ -35,4 +37,6 @@ Contributing & workflow
 
 ## License
 
-MIT. Keep the copyright and permission notices when distributing the code or substantial portions of it. See [LICENSE](LICENSE).
+This release uses the [Common Public Attribution License 1.0](LICENSE). Exhibit B specifies the on-screen credit and portfolio link for covered graphical interfaces, including in larger works.
+
+The [earlier release](https://github.com/abhy-c/DCF-and-Chill/tree/d25cc43620903cf5d197ad1765bd8d4270ada0d0) was published under the [MIT license](LICENSE-MIT). That file preserves the prior terms and copyright notices.

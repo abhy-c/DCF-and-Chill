@@ -2,6 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Finance Research Agent API",
+    "description": "[Built by Abhyudai Chauhan](https://abhy-c.github.io/)",
     "version": "0.1.0"
   },
   "paths": {
