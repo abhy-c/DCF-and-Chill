@@ -5,13 +5,17 @@ from services.valuation.annual import Assumptions, Base, analyze, solve
 
 
 class AnnualValuationTest(unittest.TestCase):
-    def test_costco_valuation_snapshot(self):
-        result = analyze(Base(303154, 11685 / 303154, 444.427, 15139), Assumptions(), 1053.56)
-        self.assertAlmostEqual(result["per_share"], 433.47206424258616)
-        self.assertAlmostEqual(result["terminal_weight"], .6916919796983673)
-        for key, expected in {"constant_growth": .17823302084400916, "wacc": .048228823221647246,
-                              "terminal_margin": .09124759431294407}.items():
-            self.assertAlmostEqual(result["reverse_dcf"][key], expected)
+    def test_adobe_filing_snapshot(self):
+        revenue = 23769000000
+        margin = 8706000000 / revenue
+        base = Base(revenue, margin, 427000000, 385000000)
+        assumptions = Assumptions(marginT=margin, daPct=818000000 / revenue, capexPct=179000000 / revenue)
+        result = analyze(base, assumptions, 400)
+        self.assertAlmostEqual(result["per_share"], 497.3391321103034)
+        self.assertAlmostEqual(result["terminal_weight"], .6745265198237937)
+        self.assertAlmostEqual(result["reverse_dcf"]["constant_growth"], .0342446336530429)
+        self.assertAlmostEqual(result["reverse_dcf"]["wacc"], .08559168666951607)
+        self.assertIsNone(result["reverse_dcf"]["terminal_margin"])
         for grid in result["sensitivity"].values():
             self.assertEqual(len(grid["values"]), 5)
             self.assertAlmostEqual(grid["values"][2][2], result["per_share"])

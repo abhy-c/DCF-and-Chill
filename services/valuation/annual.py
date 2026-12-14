@@ -1,4 +1,4 @@
-"""Annual FCFF model with the valuation Costco regression benchmark."""
+"""Annual FCFF model with reverse DCF and sensitivity analysis."""
 from dataclasses import asdict, dataclass, replace
 from math import isfinite
 
