@@ -7,6 +7,9 @@ import os
 import io
 import zipfile
 
+from urllib.error import URLError
+from services.valuation.filing_run import filing_valuation
+
 import time
 import json
 from collections import deque, defaultdict
@@ -85,7 +88,7 @@ def _auth_and_rate_limit():
         if unauthorized is not None:
             return unauthorized
         # Rate limit only for POST /runs
-        if request.method == 'POST' and request.path == '/runs':
+        if request.method == 'POST' and request.path in {'/runs', '/runs/filing-valuation'}:
             rl = _check_rate_limit(_client_ip())
             if rl is not None:
                 return rl
@@ -99,6 +102,21 @@ def post_runs():
         return jsonify({'error': 'company_name is required'}), 400
     rid = start_run(name)
     return jsonify({'run_id': rid, 'status': 'queued'})
+
+@app.post('/runs/filing-valuation')
+def post_filing_valuation():
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict) or not isinstance(payload.get("ticker"), str) or not payload["ticker"].strip():
+        return jsonify(error="ticker is required"), 400
+    try:
+        result = filing_valuation(payload["ticker"], payload.get("price"), payload.get("price_date"),
+                                  payload.get("as_of"), payload.get("assumptions"))
+    except (ValueError, TypeError) as error:
+        return jsonify(error=str(error)), 400
+    except (URLError, TimeoutError):
+        return jsonify(error="SEC data unavailable"), 502
+    return jsonify(result)
+
 
 @app.get('/runs/<rid>')
 def get_run(rid: str):

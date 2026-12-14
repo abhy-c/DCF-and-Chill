@@ -40,3 +40,26 @@ Contributing & workflow
 This release uses the [Common Public Attribution License 1.0](LICENSE). Exhibit B specifies the on-screen credit and portfolio link for covered graphical interfaces, including in larger works.
 
 The [earlier release](https://github.com/abhy-c/DCF-and-Chill/tree/d25cc43620903cf5d197ad1765bd8d4270ada0d0) was published under the [MIT license](LICENSE-MIT). That file preserves the prior terms and copyright notices.
+
+## Filing-backed annual valuation
+
+Built by Abhyudai Chauhan. The annual valuation and provenance implementation
+uses SEC Company Facts and Submissions. The valuation Costco snapshot serves
+as a regression benchmark. It keeps the existing sample-data run available.
+
+Set `SEC_USER_AGENT` to a project name and your contact email. The annual model
+uses the latest available 10-K on the selected date and reports the latest 10-Q
+separately. Prices are entered manually with their dates.
+
+```sh
+python -m services.valuation.filing_run COST --price 1053.56 --price-date 2026-11-06 --as-of 2026-11-06
+python -m services.valuation.filing_run ADBE
+```
+
+Pass a JSON object with `--assumptions` to override annual inputs. The same
+operation is exposed at `POST /runs/filing-valuation` with a JSON body containing
+`ticker` and optional `price`, `price_date`, `as_of`, and `assumptions`. Each reverse
+DCF output changes one assumption at a time. A null value denotes an unbracketed
+solution or an invalid sensitivity cell. The supplied quote is a comparison
+input. If a price date is entered, it becomes the filing cutoff unless an explicit
+cutoff is also supplied.
